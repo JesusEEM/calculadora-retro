@@ -33,8 +33,6 @@ function handleOperacion(operacion) {
         result = parseInt(num1) / parseInt(num2)
         inputText.value = result
     }
-
-    console.log(operacion)
 } 
 
 
@@ -57,7 +55,6 @@ button.forEach(button => button.addEventListener('click', event => {
     }
 
     inputButton.push(number)
-    console.log(inputButton)
 
     let finalNumber =  inputButton.join('')
     let intText = parseInt(finalNumber)
@@ -65,6 +62,23 @@ button.forEach(button => button.addEventListener('click', event => {
     inputText.value = intText
 }))
 
+inputText.addEventListener('keypress', event => {
+    const tecla = event.key
+    if (operadores.includes(tecla)) {
+        event.preventDefault()
+        operador = tecla
+        num1 = num1 + parseInt(inputText.value)
+        inputText.value = ''
+        inputButton = []
+        return
+    }
 
+    if (tecla === '=' || tecla == 'Enter') {
+        num2 = inputText.value
+        handleOperacion(operador)
+        return
+    }
+
+})
 
 

@@ -96,6 +96,8 @@ main h1 {
     color: var(--pipboy-bg);
 }
 
+
+/* Orden de las teclas*/
 .number-1 {
     order: 9;
 }
@@ -145,3 +147,53 @@ main h1 {
 .punto {
     order: 13;
 }
+
+
+/* Efecto televisión de rayos catodicos */
+.crt {
+    position: relative;
+    filter: contrast(1.2) brightness(1.1) saturate(1.2);
+}
+
+.crt::before, .crt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    /* Al usar el pointer events none, evitamos conflicto con 
+    la logica de presionar botones */
+    pointer-events: none;
+}
+
+/* Efecto de lineas horizontales */
+.crt::before {
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 1px,
+        rgba(0, 0, 0, 0.1) 2px
+    );
+
+    /* mix blende mode ???? */
+    mix-blend-mode: overlay;
+}
+
+/* Efecto de parpadeo de pantalla */
+.crt::after {
+    background: rgba(0, 255, 0, 0.05);
+    animation: flicker 0.15s infinite;
+    mix-blend-mode: lighten;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 0.03; }
+    50% { opacity: 0.08; }
+}
+
+/* Efecto brillo de texto */
+/* .crt, input, button {
+    text-shadow: 
+        0 0 2px var(--pipboy-green),
+        0 0 5px var(--pipboy-green),
+        0 0 10px var(--pipboy-green);
+} */

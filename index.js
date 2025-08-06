@@ -8,6 +8,10 @@ let num2 = 0
 let result = 0
 let operador = ''
 
+// ToDo: 
+// - Poder usar flotantes
+// - Boton de reset
+
 
 function handleOperacion(operacion) {
     if (operacion === '+') {
